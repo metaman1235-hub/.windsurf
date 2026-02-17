@@ -1,26 +1,26 @@
 /* Dark Mode Variables */
 :root {
-    --bg-primary: #f8f9fa;
-    --bg-secondary: #ffffff;
-    --text-primary: #333;
-    --text-secondary: #64748b;
-    --accent: #2563eb;
-    --accent-hover: #1d4ed8;
-    --border: #e2e8f0;
-    --shadow: rgba(0, 0, 0, 0.1);
-    --hero-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --bg-primary: #F8F9FA;
+    --bg-secondary: #FFFFFF;
+    --text-primary: #2C3E50;
+    --text-secondary: #7F8C8D;
+    --accent: #E67E22;
+    --accent-hover: #D35400;
+    --border: #E8E9EA;
+    --shadow: rgba(44, 62, 80, 0.1);
+    --hero-bg: linear-gradient(135deg, #2C3E50 0%, #E67E22 100%);
 }
 
 [data-theme="dark"] {
-    --bg-primary: #0f172a;
-    --bg-secondary: #1e293b;
-    --text-primary: #f1f5f9;
-    --text-secondary: #cbd5e1;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --border: #334155;
-    --shadow: rgba(0, 0, 0, 0.3);
-    --hero-bg: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+    --bg-primary: #1A1A1A;
+    --bg-secondary: #2C3E50;
+    --text-primary: #F8F9FA;
+    --text-secondary: #BDC3C7;
+    --accent: #E67E22;
+    --accent-hover: #D35400;
+    --border: #34495E;
+    --shadow: rgba(44, 62, 80, 0.3);
+    --hero-bg: linear-gradient(135deg, #1A1A1A 0%, #2C3E50 100%);
 }
 
 /* Reset and Base Styles */
@@ -69,7 +69,7 @@ body {
 .nav-logo {
     font-size: 24px;
     font-weight: 700;
-    color: #2563eb;
+    color: #2C3E50;
     text-decoration: none;
 }
 
@@ -81,14 +81,14 @@ body {
 
 .nav-link {
     text-decoration: none;
-    color: #64748b;
+    color: #7F8C8D;
     font-weight: 500;
     transition: color 0.3s ease;
     position: relative;
 }
 
 .nav-link:hover {
-    color: #2563eb;
+    color: #E67E22;
 }
 
 .nav-link::after {
@@ -98,7 +98,7 @@ body {
     left: 0;
     width: 0;
     height: 2px;
-    background: #2563eb;
+    background: #E67E22;
     transition: width 0.3s ease;
 }
 
@@ -115,7 +115,7 @@ body {
 .nav-toggle span {
     width: 25px;
     height: 3px;
-    background: #333;
+    background: #2C3E50;
     margin: 3px 0;
     transition: 0.3s;
 }
@@ -269,13 +269,13 @@ body {
 .btn-primary {
     background: var(--accent);
     color: white;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
 }
 
 .btn-primary:hover {
     background: var(--accent-hover);
     transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 8px 25px rgba(230, 126, 34, 0.4);
 }
 
 .btn-secondary {
@@ -286,7 +286,7 @@ body {
 
 .btn-secondary:hover {
     background: white;
-    color: var(--accent);
+    color: #E67E22;
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
 }
@@ -491,14 +491,14 @@ section {
     font-size: 1.2rem;
     transform: translateX(-50%);
     z-index: 3;
-    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 8px 25px rgba(230, 126, 34, 0.3);
     transition: all 0.3s ease;
     cursor: pointer;
 }
 
 .timeline-dot:hover {
     transform: translateX(-50%) scale(1.1);
-    box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+    box-shadow: 0 12px 35px rgba(230, 126, 34, 0.4);
 }
 
 .timeline-dot::before {
@@ -557,7 +557,7 @@ section {
     border-radius: 15px;
     font-weight: 600;
     font-size: 0.8rem;
-    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
 }
 
 /* Skills Section */
@@ -694,8 +694,8 @@ section {
 .form-group input:focus,
 .form-group textarea:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    border-color: #E67E22;
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.1);
 }
 
 .form-group input::placeholder,
