@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXE ATELIER — 럭셔리 쇼핑몰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Serif+KR:wght@300;400;600&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0906;
+    --surface: #111009;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6f30;
+    --cream: #f5f0e8;
+    --cream-dim: #c4bdb0;
+    --text: #e8e0d0;
+    --border: rgba(201,168,76,0.2);
+    --border-bright: rgba(201,168,76,0.5);
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Serif KR', serif;
+    cursor: none;
+    overflow-x: hidden;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.15s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+    opacity: 0.6;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 70px;
+    background: rgba(10,9,6,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-logo span { font-style: italic; }
+
+  .nav-menu {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+
+  .nav-menu a {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: var(--cream-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .nav-menu a:hover { color: var(--gold); }
+  .nav-menu a:hover::after { transform: scaleX(1); }
+
+  .nav-actions {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .nav-icon {
+    width: 20px; height: 20px;
+    color: var(--cream-dim);
+    cursor: none;
+    transition: color 0.3s;
+  }
+  .nav-icon:hover { color: var(--gold); }
+
+  .nav-cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .cart-badge {
+    position: absolute;
+    top: -6px; right: -8px;
+    width: 16px; height: 16px;
+    background: var(--gold);
+    color: var(--bg);
+    font-size: 9px;
+    font-family: 'Courier Prime', monospace;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+  }
+
+  /* ─── HERO / MD SHOWCASE ─── */
+  .md-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 70px;
+    overflow: hidden;
+  }
+
+  .md-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 70% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%),
+      radial-gradient(ellipse 30% 50% at 20% 30%, rgba(201,168,76,0.03) 0%, transparent 60%);
+  }
+
+  .md-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  .md-inner {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 560px 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .md-text-left {
+    text-align: right;
+  }
+
+  .md-badge {
+    display: inline-block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    border: 1px solid var(--border-bright);
+    padding: 6px 14px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .md-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 16px;
+  }
+  .md-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .md-desc {
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--cream-dim);
+    margin-bottom: 32px;
+  }
+
+  .md-price-wrap {
+    margin-bottom: 24px;
+  }
+  .md-price-original {
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    color: var(--cream-dim);
+    text-decoration: line-through;
+    opacity: 0.6;
+    margin-bottom: 4px;
+  }
+  .md-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 14px 32px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: none;
+    transition: background 0.3s, transform 0.3s;
+    text-transform: uppercase;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* 3D Canvas */
+  .canvas-wrap {
+    position: relative;
+    width: 560px;
+    height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .canvas-ring {
+    position: absolute;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    animation: spin-slow 30s linear infinite;
+  }
+  .canvas-ring-2 {
+    position: absolute;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    border: 1px dashed rgba(201,168,76,0.1);
+    animation: spin-slow 20s linear infinite reverse;
+  }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+
+  #bagCanvas {
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+  }
+
+  .canvas-label {
+    position: absolute;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Color picker */
+  .md-right {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .color-section {
+    width: 100%;
+  }
+
+  .color-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .color-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .color-swatches {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .swatch-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: none;
+    padding: 8px 12px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .swatch-row:hover, .swatch-row.active {
+    border-color: var(--border-bright);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .swatch-circle {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+  }
+  .swatch-row:hover .swatch-circle,
+  .swatch-row.active .swatch-circle { transform: scale(1.2); border-color: var(--gold); }
+
+  .swatch-name {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--cream-dim);
+    transition: color 0.3s;
+  }
+  .swatch-row:hover .swatch-name,
+  .swatch-row.active .swatch-name { color: var(--cream); }
+
+  .material-info {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    background: rgba(201,168,76,0.03);
+  }
+  .material-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .material-desc {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.7;
+  }
+
+  .spin-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    animation: pulse 2s ease infinite;
+  }
+  .spin-icon { font-size: 14px; }
+
+  @keyframes pulse { 0%,100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+  /* ─── POPULAR PRODUCTS ─── */
+  .popular-section {
+    padding: 120px 48px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-eyebrow {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--cream);
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-meta {
+    text-align: right;
+  }
+  .section-count {
+    font-family: 'Courier Prime', monospace;
+    font-size: 36px;
+    color: var(--gold-dim);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .section-count-label {
+    font-size: 11px;
+    color: var(--cream-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* Product grid: 4 + 3 layout */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 1px;
+  }
+  .product-grid-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+  }
+
+  .product-card {
+    background: var(--surface);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+    transition: background 0.4s;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover { background: #18150e; }
+
+  .product-rank {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 0.1em;
+  }
+  .product-card:nth-child(1) .product-rank { color: var(--gold); font-size: 13px; }
+
+  .product-img-wrap {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #1a1710 0%, #0f0e0b 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img-wrap::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(201,168,76,0);
+    transition: background 0.4s;
+  }
+  .product-card:hover .product-img-wrap::after { background: rgba(201,168,76,0.05); }
+
+  .product-emoji {
+    font-size: 56px;
+    filter: saturate(0.7) brightness(0.9);
+    transition: transform 0.4s, filter 0.4s;
+    transform: rotate(-5deg);
+  }
+  .product-card:hover .product-emoji { transform: rotate(0deg) scale(1.1); filter: saturate(1) brightness(1); }
+
+  .product-brand {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.3;
+    margin-bottom: 8px;
+    flex: 1;
+  }
+
+  .product-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .product-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--gold);
+  }
+
+  .product-price-old {
+    font-family: 'Courier Prime', monospace;
+    font-size: 11px;
+    color: var(--cream-dim);
+    text-decoration: line-through;
+    opacity: 0.5;
+  }
+
+  .product-discount {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    color: #e06060;
+    background: rgba(224,96,96,0.1);
+    padding: 2px 6px;
+    margin-left: auto;
+  }
+
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+  }
+
+  .product-add-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--cream-dim);
+    font-family: 'Noto Serif KR', serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    cursor: none;
+    transition: all 0.3s;
+    text-align: center;
+  }
+  .product-card:hover .product-add-btn {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--bg);
+  }
+
+  /* More button */
+  .more-wrap {
+    text-align: center;
+    padding: 64px 0 0;
+  }
+
+  .btn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: transparent;
+    border: 1px solid var(--border-bright);
+    color: var(--cream-dim);
+    padding: 16px 48px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    cursor: none;
+    transition: all 0.4s;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-more::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+  }
+  .btn-more:hover::before { transform: translateX(0); }
+  .btn-more:hover { color: var(--bg); border-color: var(--gold); }
+  .btn-more span { position: relative; z-index: 1; }
+  .btn-more-arrow {
+    position: relative; z-index: 1;
+    font-size: 18px;
+    transition: transform 0.3s;
+  }
+  .btn-more:hover .btn-more-arrow { transform: translateX(4px); }
+
+  /* Footer accent */
+  .footer-accent {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 40px;
+  }
+  .footer-accent p {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ─── NAVIGATION ─── -->
+<nav>
+  <div class="nav-logo">Luxe <span>Atelier</span></div>
+
+  <ul class="nav-menu">
+    <li><a href="#">신상품</a></li>
+    <li><a href="#">가방</a></li>
+    <li><a href="#">지갑 · 소품</a></li>
+    <li><a href="#">슈즈</a></li>
+    <li><a href="#">주얼리</a></li>
+    <li><a href="#">세일</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+    </svg>
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+    </svg>
+    <div class="nav-cart">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+        <path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+      <span class="cart-badge">2</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── MD 추천상품 (3D Showcase) ─── -->
+<section class="md-section">
+  <div class="md-bg"></div>
+  <div class="md-grid-lines"></div>
+
+  <div class="md-inner">
+    <!-- Left text -->
+    <div class="md-text-left">
+      <div class="md-badge">MD's Pick</div>
+      <h1 class="md-title">Maison<br><em>Lumière</em><br>Tote Bag</h1>
+      <p class="md-desc">이탈리아 피렌체의 장인이<br>손으로 제작한 최고급 레더.<br>시간이 지날수록 깊어지는<br>패티나의 아름다움.</p>
+      <div class="md-price-wrap">
+        <div class="md-price-original">₩ 2,800,000</div>
+        <div class="md-price">₩ 1,980,000</div>
+      </div>
+      <button class="btn-primary">
+        <span>장바구니 담기</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 3D Canvas Center -->
+    <div class="canvas-wrap">
+      <div class="canvas-ring"></div>
+      <div class="canvas-ring-2"></div>
+      <canvas id="bagCanvas"></canvas>
+      <div class="canvas-label">↺ 드래그하여 회전</div>
+    </div>
+
+    <!-- Right: color picker -->
+    <div class="md-right">
+      <div class="spin-hint">
+        <span class="spin-icon">↻</span>
+        <span>3D 인터랙티브</span>
+      </div>
+
+      <div class="color-section">
+        <div class="color-label">컬러 선택</div>
+        <div class="color-swatches" id="swatches">
+          <div class="swatch-row active" data-color="#8B4513" data-metalness="0.1" data-roughness="0.6" data-name="Cognac Brown" data-desc="따뜻한 코냑 브라운. 시간이 지날수록 깊어지는 패티나가 특징인 풀그레인 레더.">
+            <div class="swatch-circle" style="background:#8B4513"></div>
+            <span class="swatch-name">코냑 브라운</span>
+          </div>
+          <div class="swatch-row" data-color="#1a1a1a" data-metalness="0.05" data-roughness="0.5" data-name="Noir Black" data-desc="순수한 블랙. 어떤 스타일에도 완벽하게 조화를 이루는 타임리스 클래식.">
+            <div class="swatch-circle" style="background:#1a1a1a;border-color:rgba(255,255,255,0.2)"></div>
+            <span class="swatch-name">누아르 블랙</span>
+          </div>
+          <div class="swatch-row" data-color="#c5a882" data-metalness="0.15" data-roughness="0.55" data-name="Dune Beige" data-desc="사막의 모래빛을 담은 베이지. 부드러운 이탈리안 캘프스킨 레더.">
+            <div class="swatch-circle" style="background:#c5a882"></div>
+            <span class="swatch-name">듄 베이지</span>
+          </div>
+          <div class="swatch-row" data-color="#2d5a3d" data-metalness="0.08" data-roughness="0.58" data-name="Forest Green" data-desc="깊은 숲의 초록빛. 한정 시즌 컬러로 제작된 특별한 에디션.">
+            <div class="swatch-circle" style="background:#2d5a3d"></div>
+            <span class="swatch-name">포레스트 그린</span>
+          </div>
+          <div class="swatch-row" data-color="#7a1a2e" data-metalness="0.1" data-roughness="0.52" data-name="Bordeaux Red" data-desc="보르도 와인빛의 딥 레드. 이탈리안 베지탄 레더의 섬세한 텍스처.">
+            <div class="swatch-circle" style="background:#7a1a2e"></div>
+            <span class="swatch-name">보르도 레드</span>
+          </div>
+        </div>
+
+        <div class="material-info" id="materialInfo">
+          <div class="material-name" id="materialName">Cognac Brown</div>
+          <div class="material-desc" id="materialDesc">따뜻한 코냑 브라운. 시간이 지날수록 깊어지는 패티나가 특징인 풀그레인 레더.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 인기상품 목록 ─── -->
+<section class="popular-section">
+  <div class="section-header">
+    <div>
+      <div class="section-eyebrow">Best Sellers</div>
+      <h2 class="section-title">인기 <em>상품</em></h2>
+    </div>
+    <div class="section-meta">
+      <div class="section-count">07</div>
+      <div class="section-count-label">선별된 베스트셀러</div>
+    </div>
+  </div>
+
+  <!-- Row 1: 4 products -->
+  <div class="product-grid">
+    <div class="product-card">
+      <div class="product-rank"># 01</div>
+      <div class="product-img-wrap"><div class="product-emoji">👜</div></div>
+      <div class="product-brand">Maison Lumière</div>
+      <div class="product-name">Signature Tote Bag Large</div>
+      <div class="product-price-row">
+        <div class="product-price">₩2,200,000</div>
+        <div class="product-price-old">₩2,800,000</div>
+        <div class="product-discount">-21%</div>
+      </div>
+      <div class="product-tags"><span class="tag">BEST</span><span class="tag">레더</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+    <div class="product-card">
+      <div class="product-rank"># 02</div>
+      <div class="product-img-wrap"><div class="product-emoji">💼</div></div>
+      <div class="product-brand">Atelier Noir</div>
+      <div class="product-name">Executive Briefcase Slim</div>
+      <div class="product-price-row">
+        <div class="product-price">₩1,650,000</div>
+        <div class="product-price-old">₩1,900,000</div>
+        <div class="product-discount">-13%</div>
+      </div>
+      <div class="product-tags"><span class="tag">신상</span><span class="tag">비즈니스</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+    <div class="product-card">
+      <div class="product-rank"># 03</div>
+      <div class="product-img-wrap"><div class="product-emoji">👛</div></div>
+      <div class="product-brand">Lumière Paris</div>
+      <div class="product-name">Mini Crossbody Quilted</div>
+      <div class="product-price-row">
+        <div class="product-price">₩890,000</div>
+        <div class="product-price-old">₩1,100,000</div>
+        <div class="product-discount">-19%</div>
+      </div>
+      <div class="product-tags"><span class="tag">HOT</span><span class="tag">퀼팅</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+    <div class="product-card">
+      <div class="product-rank"># 04</div>
+      <div class="product-img-wrap"><div class="product-emoji">🎒</div></div>
+      <div class="product-brand">Heritage Co.</div>
+      <div class="product-name">Travel Backpack Vintage</div>
+      <div class="product-price-row">
+        <div class="product-price">₩1,280,000</div>
+      </div>
+      <div class="product-tags"><span class="tag">한정판</span><span class="tag">여행</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+  </div>
+
+  <!-- Row 2: 3 products -->
+  <div class="product-grid-bottom">
+    <div class="product-card">
+      <div class="product-rank"># 05</div>
+      <div class="product-img-wrap"><div class="product-emoji">🧳</div></div>
+      <div class="product-brand">Voyage Luxe</div>
+      <div class="product-name">Weekend Duffle Bag Leather</div>
+      <div class="product-price-row">
+        <div class="product-price">₩2,450,000</div>
+        <div class="product-price-old">₩2,900,000</div>
+        <div class="product-discount">-15%</div>
+      </div>
+      <div class="product-tags"><span class="tag">여행</span><span class="tag">레더</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+    <div class="product-card">
+      <div class="product-rank"># 06</div>
+      <div class="product-img-wrap"><div class="product-emoji">👝</div></div>
+      <div class="product-brand">Maison Lumière</div>
+      <div class="product-name">Evening Clutch Satin Gold</div>
+      <div class="product-price-row">
+        <div class="product-price">₩640,000</div>
+        <div class="product-price-old">₩780,000</div>
+        <div class="product-discount">-18%</div>
+      </div>
+      <div class="product-tags"><span class="tag">이브닝</span><span class="tag">GOLD</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+    <div class="product-card">
+      <div class="product-rank"># 07</div>
+      <div class="product-img-wrap"><div class="product-emoji">💍</div></div>
+      <div class="product-brand">Atelier Fine</div>
+      <div class="product-name">Cardholder Slim Croc Pattern</div>
+      <div class="product-price-row">
+        <div class="product-price">₩320,000</div>
+      </div>
+      <div class="product-tags"><span class="tag">악세서리</span><span class="tag">크록</span></div>
+      <button class="product-add-btn">장바구니 담기</button>
+    </div>
+  </div>
+
+  <!-- More button -->
+  <div class="more-wrap">
+    <button class="btn-more">
+      <span>인기상품 더보기</span>
+      <span class="btn-more-arrow">→</span>
+    </button>
+  </div>
+</section>
+
+<div class="footer-accent">
+  <p>© 2025 Luxe Atelier — Crafted with precision</p>
+</div>
+
+<!-- Three.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+  // ─── Custom Cursor ───
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) *.12;
+    cursorRing.style.left = rx + 'px';
+    cursorRing.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // ─── THREE.JS BAG ───
+  const canvas = document.getElementById('bagCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setSize(500, 500);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+  camera.position.set(0, 0.5, 5);
+  camera.lookAt(0, 0, 0);
+
+  // Lights
+  const ambientLight = new THREE.AmbientLight(0xfff8e7, 0.4);
+  scene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff0d0, 2.5);
+  keyLight.position.set(3, 4, 3);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xc9a84c, 0.8);
+  fillLight.position.set(-3, 1, -2);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xe8c97a, 1.2);
+  rimLight.position.set(0, -2, -4);
+  scene.add(rimLight);
+
+  const pointLight = new THREE.PointLight(0xffffff, 1, 10);
+  pointLight.position.set(0, 3, 3);
+  scene.add(pointLight);
+
+  // ─── BAG GEOMETRY ───
+  let bagGroup = new THREE.Group();
+  scene.add(bagGroup);
+
+  let currentMaterial;
+
+  function createBagMaterial(color, metalness = 0.1, roughness = 0.6) {
+    return new THREE.MeshStandardMaterial({
+      color: new THREE.Color(color),
+      metalness,
+      roughness,
+      envMapIntensity: 1.5,
+    });
+  }
+
+  function buildBag(color = '#8B4513', metalness = 0.1, roughness = 0.6) {
+    // Clear old bag
+    while (bagGroup.children.length) bagGroup.remove(bagGroup.children[0]);
+
+    currentMaterial = createBagMaterial(color, metalness, roughness);
+    const darkMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), metalness: 0.05, roughness: 0.7 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xc9a84c, metalness: 0.9, roughness: 0.15 });
+    const stitchMat = new THREE.MeshStandardMaterial({ color: 0xf5deb3, metalness: 0, roughness: 0.9 });
+
+    // Main body — rounded box
+    const bodyGeo = new THREE.BoxGeometry(2.2, 1.6, 0.8, 4, 4, 4);
+    // Add slight roundness via vertex displacement
+    const posArr = bodyGeo.attributes.position.array;
+    for (let i = 0; i < posArr.length; i += 3) {
+      const x = posArr[i], y = posArr[i+1], z = posArr[i+2];
+      const lenXY = Math.sqrt(x*x + y*y);
+      if (lenXY > 0.8) {
+        const scale = 0.94 + 0.06 * Math.cos(lenXY * 0.8);
+        posArr[i] *= scale; posArr[i+1] *= scale;
+      }
+    }
+    bodyGeo.attributes.position.needsUpdate = true;
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, currentMaterial);
+    body.position.y = -0.1;
+    body.castShadow = true;
+    bagGroup.add(body);
+
+    // Bottom panel (darker)
+    const bottomGeo = new THREE.BoxGeometry(2.0, 0.35, 0.72);
+    const bottom = new THREE.Mesh(bottomGeo, darkMat);
+    bottom.position.set(0, -0.73, 0);
+    bagGroup.add(bottom);
+
+    // Front pocket
+    const pocketGeo = new THREE.BoxGeometry(1.2, 0.7, 0.06);
+    const pocket = new THREE.Mesh(pocketGeo, darkMat);
+    pocket.position.set(0, -0.2, 0.44);
+    bagGroup.add(pocket);
+
+    // Pocket zipper
+    const zipperGeo = new THREE.BoxGeometry(1.0, 0.04, 0.04);
+    const zipper = new THREE.Mesh(zipperGeo, goldMat);
+    zipper.position.set(0, 0.16, 0.47);
+    bagGroup.add(zipper);
+
+    // Zipper pull
+    const pullGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.12, 8);
+    const pull = new THREE.Mesh(pullGeo, goldMat);
+    pull.position.set(0.2, 0.1, 0.5);
+    pull.rotation.z = Math.PI / 2;
+    bagGroup.add(pull);
+
+    // Top flap
+    const flapGeo = new THREE.BoxGeometry(2.2, 0.5, 0.82);
+    const flap = new THREE.Mesh(flapGeo, currentMaterial);
+    flap.position.set(0, 0.72, -0.01);
+    bagGroup.add(flap);
+
+    // Top zipper
+    const topZipGeo = new THREE.BoxGeometry(1.9, 0.05, 0.05);
+    const topZip = new THREE.Mesh(topZipGeo, goldMat);
+    topZip.position.set(0, 0.99, 0.43);
+    bagGroup.add(topZip);
+
+    // Top zipper pull
+    const topPullGeo = new THREE.CylinderGeometry(0.03, 0.03, 0.15, 8);
+    const topPull = new THREE.Mesh(topPullGeo, goldMat);
+    topPull.position.set(0.6, 0.93, 0.45);
+    topPull.rotation.z = Math.PI / 2;
+    bagGroup.add(topPull);
+
+    // Main handle (arch shape via torus half)
+    const handlePath = [];
+    for (let i = 0; i <= 20; i++) {
+      const t = (i / 20) * Math.PI;
+      handlePath.push(new THREE.Vector3(Math.cos(t) * 0.7, Math.sin(t) * 0.5, 0));
+    }
+    const handleCurve = new THREE.CatmullRomCurve3(handlePath);
+    const handleGeo = new THREE.TubeGeometry(handleCurve, 20, 0.045, 8, false);
+    const handle = new THREE.Mesh(handleGeo, currentMaterial);
+    handle.position.set(0, 1.05, 0);
+    bagGroup.add(handle);
+
+    // Handle rings
+    [-0.68, 0.68].forEach(x => {
+      const ringGeo = new THREE.TorusGeometry(0.07, 0.02, 8, 16);
+      const ring = new THREE.Mesh(ringGeo, goldMat);
+      ring.position.set(x, 1.06, 0);
+      ring.rotation.x = Math.PI / 2;
+      bagGroup.add(ring);
+    });
+
+    // Side gussets
+    [-1.08, 1.08].forEach(x => {
+      const gussetGeo = new THREE.BoxGeometry(0.06, 1.5, 0.76);
+      const gusset = new THREE.Mesh(gussetGeo, darkMat);
+      gusset.position.set(x, -0.1, 0);
+      bagGroup.add(gusset);
+    });
+
+    // Feet (4 gold studs)
+    [[-0.85, -0.25], [0.85, -0.25], [-0.85, 0.25], [0.85, 0.25]].forEach(([x, z]) => {
+      const footGeo = new THREE.SphereGeometry(0.06, 8, 8);
+      const foot = new THREE.Mesh(footGeo, goldMat);
+      foot.position.set(x, -0.9, z);
+      bagGroup.add(foot);
+    });
+
+    // Decorative stitching lines (simulated with thin boxes)
+    const stitch1Geo = new THREE.BoxGeometry(1.8, 0.015, 0.015);
+    const stitch1 = new THREE.Mesh(stitch1Geo, stitchMat);
+    stitch1.position.set(0, -0.55, 0.41);
+    bagGroup.add(stitch1);
+
+    // Logo plate
+    const plateGeo = new THREE.BoxGeometry(0.5, 0.18, 0.04);
+    const plate = new THREE.Mesh(plateGeo, goldMat);
+    plate.position.set(0, 0.25, 0.45);
+    bagGroup.add(plate);
+
+    bagGroup.position.y = -0.2;
+    bagGroup.scale.set(0.95, 0.95, 0.95);
+  }
+
+  buildBag('#8B4513', 0.1, 0.6);
+
+  // Drag to rotate
+  let isDragging = false, prevX = 0, prevY = 0;
+  let rotY = 0.3, rotX = -0.1;
+  let velY = 0.005, velX = 0;
+
+  canvas.addEventListener('mousedown', e => {
+    isDragging = true;
+    prevX = e.clientX; prevY = e.clientY;
+    velY = 0; velX = 0;
+  });
+  document.addEventListener('mouseup', () => isDragging = false);
+  document.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - prevX;
+    const dy = e.clientY - prevY;
+    velY = dx * 0.008;
+    velX = dy * 0.006;
+    rotY += velY;
+    rotX += velX;
+    rotX = Math.max(-0.5, Math.min(0.5, rotX));
+    prevX = e.clientX; prevY = e.clientY;
+  });
+
+  // Touch support
+  canvas.addEventListener('touchstart', e => {
+    isDragging = true;
+    prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+    velY = 0;
+  });
+  canvas.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const dx = e.touches[0].clientX - prevX;
+    const dy = e.touches[0].clientY - prevY;
+    velY = dx * 0.008;
+    rotY += velY;
+    prevX = e.touches[0].clientX; prevY = e.touches[0].clientY;
+  });
+  canvas.addEventListener('touchend', () => isDragging = false);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    if (!isDragging) {
+      velY *= 0.95;
+      velX *= 0.95;
+      rotY += velY;
+      rotX += velX;
+    }
+    bagGroup.rotation.y = rotY;
+    bagGroup.rotation.x = rotX;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ─── Color Swatches ───
+  const swatchRows = document.querySelectorAll('.swatch-row');
+  const materialName = document.getElementById('materialName');
+  const materialDesc = document.getElementById('materialDesc');
+
+  swatchRows.forEach(row => {
+    row.addEventListener('click', () => {
+      swatchRows.forEach(r => r.classList.remove('active'));
+      row.classList.add('active');
+
+      const color = row.dataset.color;
+      const metalness = parseFloat(row.dataset.metalness);
+      const roughness = parseFloat(row.dataset.roughness);
+
+      buildBag(color, metalness, roughness);
+
+      materialName.textContent = row.dataset.name;
+      materialDesc.textContent = row.dataset.desc;
+    });
+  });
+</script>
+</body>
+</html>
